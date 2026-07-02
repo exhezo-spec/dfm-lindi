@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DFM-lindi — Rrobaqepësi profesionale | Uniforma për çdo profesion</title>
+<meta name="description" content="DFM-lindi prodhon uniforma pune për kompani ndërtimi, personel mjekësor dhe shkolla. Përmasa të personalizuara, cilësi e qëndrueshme, dorëzim në gjithë Shqipërinë. Kërko ofertë në WhatsApp." />
+
+<!-- Google Fonts (site works fine if these fail to load) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --navy:#0f2340;
+    --navy-2:#16305a;
+    --navy-deep:#0a1a30;
+    --steel:#5b6b82;
+    --steel-light:#8a99ad;
+    --line:#dfe4ec;
+    --bg:#f4f6f9;
+    --bg-card:#ffffff;
+    --charcoal:#1c2530;
+    --accent:#f26a1b;      /* safety orange */
+    --accent-dark:#d4560c;
+    --white:#ffffff;
+    --radius:16px;
+    --radius-sm:10px;
+    --shadow-sm:0 1px 2px rgba(15,35,64,.06), 0 2px 6px rgba(15,35,64,.05);
+    --shadow-md:0 10px 30px rgba(15,35,64,.10);
+    --shadow-lg:0 24px 60px rgba(15,35,64,.16);
+    --maxw:1200px;
+    --stitch: repeating-linear-gradient(90deg, var(--steel-light) 0 10px, transparent 10px 20px);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+  body{
+    margin:0;
+    font-family:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color:var(--charcoal);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,h4{
+    font-family:"Archivo","Inter", system-ui, sans-serif;
+    color:var(--navy);
+    line-height:1.1;
+    letter-spacing:-.02em;
+    margin:0;
+    font-weight:800;
+  }
+  p{margin:0;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ul{margin:0; padding:0; list-style:none;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px;}
+  .section{padding:76px 0;}
+  @media (max-width:640px){ .section{padding:52px 0;} }
+
+  /* Stitching / seam divider */
+  .seam{
+    height:2px;
+    width:100%;
+    background-image:var(--stitch);
+    opacity:.5;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:"Archivo",sans-serif;
+    font-weight:700;
+    font-size:.74rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--accent-dark);
+    background:rgba(242,106,27,.10);
+    padding:6px 12px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{
+    content:""; width:20px; height:2px;
+    background-image:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 8px);
+  }
+  .section-head{max-width:680px; margin-bottom:40px;}
+  .section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);}
+  .section-head p{color:var(--steel); margin-top:14px; font-size:1.05rem;}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    font-family:"Archivo",sans-serif; font-weight:700;
+    font-size:1rem;
+    padding:14px 22px;
+    border-radius:12px;
+    cursor:pointer; border:2px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+    min-height:50px;
+    text-align:center;
+  }
+  .btn svg{flex:0 0 auto;}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:0 8px 20px rgba(242,106,27,.28);}
+  .btn-primary:hover{background:var(--accent-dark); transform:translateY(-2px); box-shadow:0 12px 26px rgba(242,106,27,.34);}
+  .btn-ghost{background:transparent; color:var(--navy); border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--navy); transform:translateY(-2px);}
+  .btn-light{background:#fff; color:var(--navy); box-shadow:var(--shadow-sm);}
+  .btn-light:hover{transform:translateY(-2px); box-shadow:var(--shadow-md);}
+  .btn-sm{padding:10px 16px; min-height:44px; font-size:.92rem; border-radius:10px;}
+  .btn-block{width:100%;}
+  @media (prefers-reduced-motion: reduce){ .btn:hover{transform:none;} }
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:70px;}
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand .mark{
+    width:44px; height:44px; border-radius:11px;
+    background:linear-gradient(150deg,var(--navy),var(--navy-2));
+    display:grid; place-items:center; flex:0 0 auto;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.06);
+  }
+  .brand .mark span{
+    font-family:"Archivo",sans-serif; font-weight:900; color:#fff; font-size:1.05rem; letter-spacing:-.03em;
+  }
+  .brand .mark span b{color:var(--accent); font-weight:900;}
+  .brand-txt{display:flex; flex-direction:column; line-height:1.05;}
+  .brand-txt .name{font-family:"Archivo",sans-serif; font-weight:800; color:var(--navy); font-size:1.18rem; letter-spacing:-.02em;}
+  .brand-txt .tag{font-size:.72rem; color:var(--steel); font-weight:500;}
+  @media (max-width:520px){ .brand-txt .tag{display:none;} }
+
+  nav.links{display:flex; align-items:center; gap:6px;}
+  nav.links a{
+    font-family:"Archivo",sans-serif; font-weight:600; font-size:.96rem; color:var(--navy);
+    padding:9px 14px; border-radius:9px; transition:background .15s ease, color .15s;
+  }
+  nav.links a:hover{background:var(--bg); color:var(--accent-dark);}
+  nav.links .btn{margin-left:8px;}
+  .nav-cta-full{display:inline-flex;}
+  @media (max-width:860px){
+    nav.links a.navlink{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(242,106,27,.14), transparent 60%),
+      linear-gradient(160deg, var(--navy-deep), var(--navy) 55%, var(--navy-2));
+    color:#fff;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px, transparent 2px 26px);
+    opacity:.6;
+  }
+  .hero .wrap{position:relative; z-index:2;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center;
+    padding:78px 0 84px;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr; gap:36px; padding:54px 0 60px;} }
+
+  .hero h1{
+    color:#fff; font-size:clamp(2.1rem,5.2vw,3.55rem); font-weight:900; letter-spacing:-.03em;
+  }
+  .hero h1 .hl{color:var(--accent); position:relative; white-space:nowrap;}
+  .hero h1 .hl::after{
+    content:""; position:absolute; left:0; right:0; bottom:2px; height:8px;
+    background-image:repeating-linear-gradient(90deg,rgba(242,106,27,.5) 0 8px,transparent 8px 16px);
+  }
+  .hero p.lead{color:#c9d4e4; font-size:1.14rem; margin-top:20px; max-width:520px;}
+  .hero .eyebrow{background:rgba(242,106,27,.16); color:#ffb27a;}
+  .hero .eyebrow::before{background-image:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 8px);}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:30px;}
+  .hero-stats{display:flex; gap:28px; margin-top:36px; flex-wrap:wrap;}
+  .hero-stats .st{}
+  .hero-stats .num{font-family:"Archivo",sans-serif; font-weight:800; font-size:1.7rem; color:#fff;}
+  .hero-stats .lbl{font-size:.82rem; color:var(--steel-light);}
+  .hero-stats .div{width:1px; background:rgba(255,255,255,.14);}
+
+  /* Hero illustration card */
+  .hero-art{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:22px; padding:22px;
+    box-shadow:var(--shadow-lg);
+    backdrop-filter:blur(4px);
+  }
+  .hero-art .mini{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px;
+  }
+  .hero-art .tile{
+    background:linear-gradient(180deg,#fff,#eef1f6);
+    border-radius:14px; padding:12px; box-shadow:inset 0 0 0 1px rgba(15,35,64,.05);
+  }
+  .hero-art .tile svg{width:100%; height:auto;}
+  .hero-art .cap{
+    margin-top:6px; font-size:.72rem; font-weight:700; color:var(--navy);
+    font-family:"Archivo",sans-serif; text-align:center;
+  }
+
+  /* ---------- Trust strip ---------- */
+  .trust{background:var(--navy-deep); color:#fff;}
+  .trust .wrap{
+    display:flex; flex-wrap:wrap; gap:14px 30px; justify-content:center; align-items:center;
+    padding:20px 20px;
+  }
+  .trust .badge{display:flex; align-items:center; gap:10px; font-size:.92rem; color:#d7deea; font-weight:500;}
+  .trust .badge svg{color:var(--accent); flex:0 0 auto;}
+  .trust .dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);}
+  @media (max-width:640px){ .trust .dot{display:none;} .trust .wrap{justify-content:flex-start;} }
+
+  /* ---------- Services ---------- */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:900px){ .cards{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .cards{grid-template-columns:1fr;} }
+
+  .svc{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 24px; box-shadow:var(--shadow-sm);
+    display:flex; flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s;
+    position:relative; overflow:hidden;
+  }
+  .svc::before{
+    content:""; position:absolute; left:0; top:0; height:100%; width:4px;
+    background:linear-gradient(var(--accent),var(--accent-dark)); opacity:0; transition:opacity .2s;
+  }
+  .svc:hover{transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:#cdd6e3;}
+  .svc:hover::before{opacity:1;}
+  .svc .ico{
+    width:54px; height:54px; border-radius:13px; flex:0 0 auto;
+    background:linear-gradient(150deg,#eef2f8,#e2e9f3);
+    display:grid; place-items:center; color:var(--navy); margin-bottom:16px;
+    box-shadow:inset 0 0 0 1px rgba(15,35,64,.05);
+  }
+  .svc:hover .ico{background:linear-gradient(150deg,var(--navy),var(--navy-2)); color:#fff;}
+  .svc h3{font-size:1.16rem; margin-bottom:8px;}
+  .svc p{color:var(--steel); font-size:.95rem; flex:1;}
+  .svc .ask{
+    margin-top:16px; display:inline-flex; align-items:center; gap:8px;
+    font-family:"Archivo",sans-serif; font-weight:700; font-size:.92rem; color:var(--accent-dark);
+  }
+  .svc .ask svg{transition:transform .15s;}
+  .svc:hover .ask svg{transform:translateX(3px);}
+
+  /* ---------- Models / Gallery ---------- */
+  .filters{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px;}
+  .filter{
+    font-family:"Archivo",sans-serif; font-weight:600; font-size:.92rem;
+    padding:9px 18px; border-radius:999px; cursor:pointer;
+    background:#fff; color:var(--navy); border:1.5px solid var(--line);
+    transition:all .15s ease; min-height:42px;
+  }
+  .filter:hover{border-color:var(--steel);}
+  .filter.active{background:var(--navy); color:#fff; border-color:var(--navy);}
+
+  .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  @media (max-width:1024px){ .gallery{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:760px){ .gallery{grid-template-columns:repeat(2,1fr); gap:16px;} }
+
+  .model{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow-sm); display:flex; flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .model:hover{transform:translateY(-4px); box-shadow:var(--shadow-md);}
+  .model .thumb{position:relative; aspect-ratio:4/5; overflow:hidden;}
+  .model .thumb svg{width:100%; height:100%; display:block;}
+  .model .cat{
+    position:absolute; top:12px; left:12px;
+    font-family:"Archivo",sans-serif; font-weight:700; font-size:.7rem; letter-spacing:.04em;
+    text-transform:uppercase; padding:5px 10px; border-radius:999px;
+    background:rgba(15,35,64,.86); color:#fff; backdrop-filter:blur(4px);
+  }
+  .model .body{padding:16px 16px 18px; display:flex; flex-direction:column; gap:12px; flex:1;}
+  .model h3{font-size:1.02rem;}
+  .model .body .btn{margin-top:auto;}
+  .empty{
+    grid-column:1/-1; text-align:center; color:var(--steel); padding:40px 0; font-weight:500; display:none;
+  }
+
+  /* ---------- Process ---------- */
+  .process{background:#fff;}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; position:relative;}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr; gap:16px;} }
+  .step{
+    background:var(--bg); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px 24px; position:relative;
+  }
+  .step .n{
+    width:46px; height:46px; border-radius:12px; display:grid; place-items:center;
+    background:var(--navy); color:#fff; font-family:"Archivo",sans-serif; font-weight:900; font-size:1.2rem;
+    margin-bottom:16px; box-shadow:0 6px 16px rgba(15,35,64,.2);
+  }
+  .step:nth-child(2) .n{background:var(--accent); box-shadow:0 6px 16px rgba(242,106,27,.3);}
+  .step h3{font-size:1.12rem; margin-bottom:8px;}
+  .step p{color:var(--steel); font-size:.95rem;}
+  .step .seam-h{
+    position:absolute; top:50px; right:-20px; width:24px; height:2px;
+    background-image:var(--stitch); display:none;
+  }
+  @media (min-width:761px){ .step:not(:last-child) .seam-h{display:block;} }
+
+  /* ---------- Contact ---------- */
+  .contact{background:linear-gradient(160deg,var(--navy-deep),var(--navy)); color:#fff; position:relative; overflow:hidden;}
+  .contact::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 2px, transparent 2px 26px);
+  }
+  .contact .wrap{position:relative; z-index:2;}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center;}
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr; gap:32px;} }
+  .contact h2{color:#fff; font-size:clamp(1.8rem,4vw,2.5rem);}
+  .contact p.lead{color:#c2cee0; margin-top:14px; font-size:1.06rem; max-width:460px;}
+  .contact .hero-cta{margin-top:26px;}
+  .contact .eyebrow{background:rgba(242,106,27,.16); color:#ffb27a;}
+
+  .info-card{
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
+    border-radius:20px; padding:12px; box-shadow:var(--shadow-lg);
+  }
+  .info-card .row{
+    display:flex; align-items:flex-start; gap:14px; padding:16px 16px;
+    border-radius:14px;
+  }
+  .info-card .row + .row{border-top:1px solid rgba(255,255,255,.08);}
+  .info-card .ri{
+    width:44px; height:44px; border-radius:11px; flex:0 0 auto; display:grid; place-items:center;
+    background:rgba(242,106,27,.16); color:var(--accent);
+  }
+  .info-card .rl{font-size:.78rem; color:var(--steel-light); font-weight:600; text-transform:uppercase; letter-spacing:.06em;}
+  .info-card .rv{font-size:1.02rem; color:#fff; font-weight:600; font-family:"Archivo",sans-serif;}
+  .info-card .rv small{display:block; font-family:"Inter",sans-serif; font-weight:400; color:#aebbcd; font-size:.85rem; letter-spacing:0;}
+
+  /* ---------- Footer ---------- */
+  footer.site{background:var(--navy-deep); color:#9fb0c6; padding:40px 0 30px;}
+  footer .fgrid{display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px; align-items:center;}
+  footer .brand-txt .name{color:#fff;}
+  footer .fnav{display:flex; gap:20px; flex-wrap:wrap;}
+  footer .fnav a{color:#c2cee0; font-weight:600; font-family:"Archivo",sans-serif; font-size:.94rem;}
+  footer .fnav a:hover{color:var(--accent);}
+  footer .fbar{margin-top:26px; padding-top:20px; border-top:1px solid rgba(255,255,255,.09); font-size:.86rem; display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between;}
+
+  /* Reveal animation */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1 !important; transform:none !important; transition:none;}
+  }
+  .reveal.d1{transition-delay:.06s;}
+  .reveal.d2{transition-delay:.12s;}
+  .reveal.d3{transition-delay:.18s;}
+
+  :focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px;}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="DFM-lindi ballina">
+      <span class="mark"><span>D<b>F</b>M</span></span>
+      <span class="brand-txt">
+        <span class="name">DFM-lindi</span>
+        <span class="tag">Rrobaqepësi profesionale — uniforma për çdo profesion</span>
+      </span>
+    </a>
+    <nav class="links" aria-label="Navigimi kryesor">
+      <a class="navlink" href="#sherbimet">Shërbimet</a>
+      <a class="navlink" href="#modelet">Modelet</a>
+      <a class="navlink" href="#kontakti">Kontakti</a>
+      <a class="btn btn-primary btn-sm nav-cta-full" href="https://wa.me/355000000000?text=P%C3%ABrsh%C3%ABndetje%2C%20dua%20t%C3%AB%20k%C3%ABrkoj%20nj%C3%AB%20ofert%C3%AB%20p%C3%ABr%20uniforma." target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm0 18.3c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg>
+        Kërko Ofertë
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow reveal">Prodhim vendas · B2B &amp; individë</span>
+        <h1 class="reveal d1">Uniforma pune për <span class="hl">kompani, spitale</span> dhe shkolla — të prodhuara me afat.</h1>
+        <p class="lead reveal d2">Nga kominoshet e ndërtimit te setet mjekësore dhe bluzat shkollore: DFM-lindi qep porosi me shumicë, me përmasa të personalizuara dhe cilësi që përsëritet në çdo copë.</p>
+        <div class="hero-cta reveal d2">
+          <a class="btn btn-primary" href="https://wa.me/355000000000?text=P%C3%ABrsh%C3%ABndetje%20DFM-lindi%2C%20dua%20t%C3%AB%20k%C3%ABrkoj%20nj%C3%AB%20ofert%C3%AB%20p%C3%ABr%20uniforma%20pune." target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm0 18.3c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg>
+            Kërko Ofertë në WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#modelet" style="color:#fff;border-color:rgba(255,255,255,.28)">Shiko Modelet</a>
+        </div>
+        <div class="hero-stats reveal d3">
+          <div class="st"><div class="num">12+</div><div class="lbl">vite përvojë</div></div>
+          <div class="div"></div>
+          <div class="st"><div class="num">300+</div><div class="lbl">porosi kompanish</div></div>
+          <div class="div"></div>
+          <div class="st"><div class="num">100%</div><div class="lbl">përmasa të personalizuara</div></div>
+        </div>
+      </div>
+
+      <div class="hero-art reveal d2" aria-hidden="true">
+        <div class="mini">
+          <div class="tile">
+            <!-- overalls -->
+            <svg viewBox="0 0 120 150" role="img"><rect width="120" height="150" rx="10" fill="#eef2f7"/><g><path d="M42 34h36l6 16-6 4v58a6 6 0 0 1-6 6H48a6 6 0 0 1-6-6V54l-6-4z" fill="#f26a1b"/><path d="M42 34l-14 8 6 20 8-6z" fill="#e0590f"/><path d="M78 34l14 8-6 20-8-6z" fill="#e0590f"/><rect x="52" y="66" width="16" height="14" rx="2" fill="#c94e0b"/><path d="M60 92v26" stroke="#c94e0b" stroke-width="3"/><rect x="49" y="24" width="8" height="16" rx="4" fill="#1f2a3a"/><rect x="63" y="24" width="8" height="16" rx="4" fill="#1f2a3a"/></g></svg>
+            <div class="cap">Ndërtim</div>
+          </div>
+          <div class="tile">
+            <!-- scrubs -->
+            <svg viewBox="0 0 120 150" role="img"><rect width="120" height="150" rx="10" fill="#eef2f7"/><g><path d="M44 34l16 6 16-6 12 8-8 14-6-3v58a4 4 0 0 1-4 4H50a4 4 0 0 1-4-4V53l-6 3-8-14z" fill="#1f9d8f"/><path d="M52 34l8 14 8-14-8-4z" fill="#0f2340"/><path d="M60 48v62" stroke="#0e7d72" stroke-width="2"/><rect x="66" y="76" width="12" height="14" rx="2" fill="#0e7d72"/></g></svg>
+            <div class="cap">Mjekësore</div>
+          </div>
+          <div class="tile">
+            <!-- school shirt -->
+            <svg viewBox="0 0 120 150" role="img"><rect width="120" height="150" rx="10" fill="#eef2f7"/><g><path d="M44 36l16 6 16-6 14 10-9 12-5-3v56a4 4 0 0 1-4 4H48a4 4 0 0 1-4-4V55l-5 3-9-12z" fill="#ffffff" stroke="#c9d3e0" stroke-width="2"/><path d="M52 36l8 16 8-16-8-2z" fill="#0f2340"/><path d="M60 52l-4 8h8z" fill="#f26a1b"/><path d="M60 60v50" stroke="#e2e8f0" stroke-width="2"/></g></svg>
+            <div class="cap">Shkollore</div>
+          </div>
+          <div class="tile">
+            <!-- hi-vis jacket -->
+            <svg viewBox="0 0 120 150" role="img"><rect width="120" height="150" rx="10" fill="#eef2f7"/><g><path d="M44 34l16 6 16-6 14 10-8 13-6-4v57a4 4 0 0 1-4 4H48a4 4 0 0 1-4-4V53l-6 4-8-13z" fill="#f4c430"/><path d="M46 78h28M46 88h28" stroke="#cfd6df" stroke-width="4"/><path d="M60 40v70" stroke="#d8a91f" stroke-width="2"/><path d="M52 34l8 8 8-8-8-2z" fill="#0f2340"/></g></svg>
+            <div class="cap">Sigurie</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<div class="trust">
+  <div class="wrap">
+    <div class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Porosi me shumicë për kompani</div>
+    <span class="dot"></span>
+    <div class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-4a8 8 0 0 1 16 0v4"/><path d="M12 4v4"/><path d="M8 8l8 0"/></svg> Përmasa të personalizuara</div>
+    <span class="dot"></span>
+    <div class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg> Cilësi e qëndrueshme</div>
+    <span class="dot"></span>
+    <div class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h13V6H3zM16 8h4l3 4v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg> Dorëzim në gjithë Shqipërinë</div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="sherbimet">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Shërbimet</span>
+      <h2>Çdo profesion e ka uniformën e vet — ne i prodhojmë të gjitha</h2>
+      <p>Nga prodhimi me shumicë për kompani deri te porositë individuale. Zgjidhni shërbimin dhe kërkoni ofertën tuaj direkt në WhatsApp.</p>
+    </div>
+
+    <div class="cards">
+      <!-- 1 -->
+      <article class="svc reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 4-2 1v13H10V8L8 7z"/><path d="M12 8v13"/><rect x="9" y="3" width="2" height="4" rx="1"/><rect x="13" y="3" width="2" height="4" rx="1"/></svg></div>
+        <h3>Uniforma pune për ndërtim</h3>
+        <p>Kominoshe, xhaketa dhe pantallona pune rezistente, me xhepa funksionalë dhe rripa reflektues sigurie për ekipe ndërtimi.</p>
+        <a class="ask" href="https://wa.me/355000000000?text=P%C3%ABrsh%C3%ABndetje%2C%20interesohem%20p%C3%ABr%20sh%C3%ABrbimin%3A%20Uniforma%20pune%20p%C3%ABr%20nd%C3%ABrtim." target="_blank" rel="noopener">Kërko ofertë <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <!-- 2 -->
+      <article class="svc reveal d1">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l4 3 4-3 4 3-2 4v9H6v-9L4 7z"/><path d="M12 12v4M10 14h4"/></svg></div>
+        <h3>Uniforma mjekësore</h3>
+        <p>Sete mjekësh dhe infermierësh (scrubs), bluza dhe pantallona nga pëlhurë e rehatshme e lehtë për t'u pastruar, në ngjyra spitalore.</p>
+        <a class="ask" href="https://wa.me/355000000000?text=P%C3%ABrsh%C3%ABndetje%2C%20interesohem%20p%C3%ABr%20sh%C3%ABrbimin%3A%20Uniforma%20mjek%C3%ABsore." target="_blank" rel="noopener">Kërko ofertë <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <!-- 3 -->
+      <article class="svc reveal d2">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l4 3 4-3 3 3-2 3v10H7V10L5 7z"/><path d="M12 7v3l-2 3h4z"/></svg></div>
+        <h3>Uniforma shkollore</h3>
+        <p>Bluza, këmisha, xhupa dhe funde për shkolla e kopshte, të qëndrueshme ndaj larjeve të shpeshta dhe me stemën e shkollës sipas kërkesës.</p>
+        <a class="ask" href="https://wa.me/355000000000?text=P%C3%ABrsh%C3%ABndetje%2C%20interesohem%20p%C3%ABr%20sh%C3%ABrbimin%3A%20Uniforma%20shkollore." target="_blank" rel="noopener">Kërko ofertë <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <!-- 4 -->
+      <article class="svc reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 9v6M9 12h6"/></svg></div>
+        <h3>Veshje me logon tuaj</h3>
+        <p>Qëndisje dhe printim i logos së kompanisë në xhaketa, polo dhe kominoshe — brandim profesional që përfaqëson ekipin tuaj.</p>
+        <a class="ask" href="https://wa.me/355000000000?text=P%C3%ABrsh%C3%ABndetje%2C%20interesohem%20p%C3%ABr%20sh%C3%ABrbimin%3A%20Veshje%20pune%20me%20logon%20e%20kompanis%C3%AB%20%28q%C3%ABndisje%2Fprintim%29." target="_blank" rel="noopener">Kërko ofertë <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <!-- 5 -->
+      <article class="svc reveal d1">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l3 3-3 3-3-3z"/><path d="M9 6l9 9M15 12l4 4a2 2 0 0 1-3 3l-4-4"/></svg></div>
+        <h3>Riparime dhe përshtatje</h3>
+        <p>Shkurtim, zgjerim dhe rregullim përmasash, ndërrim zinxhirësh e riparime të shpejta — që veshja të rrijë si e qepur për ju.</p>
+        <a class="ask" href="https://wa.me/355000000000?text=P%C3%ABrsh%C3%ABndetje%2C%20interesohem%20p%C3%ABr%20sh%C3%ABrbimin%3A%20Riparime%20dhe%20p%C3%ABrshtatje." target="_blank" rel="noopener">Kërko ofertë <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <!-- 6 -->
+      <article class="svc reveal d2">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z"/></svg></div>
+        <h3>Porosi individuale</h3>
+        <p>Praktikisht gjithçka — nga një veshje e vetme e personalizuar te modele sipas dizajnit tuaj. Na tregoni idenë, ne e qepim.</p>
+        <a class="ask" href="https://wa.me/355000000000?text=P%C3%ABrsh%C3%ABndetje%2C%20interesohem%20p%C3%ABr%20sh%C3%ABrbimin%3A%20Porosi%20individuale%20e%20personalizuar." target="_blank" rel="noopener">Kërko ofertë <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="seam"></div></div>
+
+<!-- ============ MODELS / GALLERY ============ -->
+<section class="section" id="modelet">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Modelet</span>
+      <h2>Modele nga puna jonë</h2>
+      <p>Një përzgjedhje modelesh që prodhojmë rregullisht. Çdo model përshtatet sipas ngjyrës, pëlhurës dhe logos suaj. Filtroni sipas kategorisë.</p>
+    </div>
+
+    <div class="filters" role="tablist" aria-label="Filtro modelet sipas kategorisë">
+      <button class="filter active" data-filter="all">Të gjitha</button>
+      <button class="filter" data-filter="ndertim">Ndërtim</button>
+      <button class="filter" data-filter="mjekesore">Mjekësore</button>
+      <button class="filter" data-filter="shkollore">Shkollore</button>
+      <button class="filter" data-filter="personalizuara">Të personalizuara</button>
+    </div>
+
+    <div class="gallery" id="gallery"><!-- cards injected by JS --></div>
+    <p class="empty" id="empty">Nuk ka modele në këtë kategori.</p>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Për kompani</span>
+      <h2>Si funksionon porosia për kompani</h2>
+      <p>Një proces i thjeshtë në tre hapa, i menduar për menaxherë dhe përgjegjës furnizimi që kërkojnë qartësi dhe afat të garantuar.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="seam-h"></span>
+        <div class="n">1</div>
+        <h3>Na tregoni nevojat</h3>
+        <p>Numrin e punonjësve, llojin e uniformës, ngjyrat dhe nëse doni logon e kompanisë të qëndisur ose të printuar.</p>
+      </div>
+      <div class="step reveal d1"><span class="seam-h"></span>
+        <div class="n">2</div>
+        <h3>Mostër dhe ofertë</h3>
+        <p>Ju përgatisim një mostër fizike dhe një ofertë të qartë me çmim për copë dhe afat dorëzimi, pa surpriza.</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="n">3</div>
+        <h3>Prodhojmë dhe dorëzojmë</h3>
+        <p>Pas miratimit, prodhojmë të gjithë sasinë me përmasa të sakta dhe e dorëzojmë brenda afatit të garantuar.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:38px" class="reveal">
+      <a class="btn btn-primary" href="https://wa.me/355000000000?text=P%C3%ABrsh%C3%ABndetje%2C%20jam%20nga%20nj%C3%AB%20kompani%20dhe%20dua%20nj%C3%AB%20ofert%C3%AB%20p%C3%ABr%20uniforma%20me%20shumic%C3%AB." target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm0 18.3c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg>
+        Kërko ofertë për kompaninë tuaj
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="kontakti">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Kontakti</span>
+        <h2>Le të flasim për uniformat tuaja</h2>
+        <p class="lead">Na shkruani në WhatsApp ose telefononi për një ofertë falas. Përgjigjemi shpejt gjatë orarit të punës.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://wa.me/355000000000?text=P%C3%ABrsh%C3%ABndetje%20DFM-lindi%2C%20dua%20t%C3%AB%20flas%20p%C3%ABr%20nj%C3%AB%20porosi%20uniformash." target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm0 18.3c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg>
+            Shkruaj në WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="tel:+355000000000" style="color:#fff;border-color:rgba(255,255,255,.28)">Telefono tani</a>
+        </div>
+      </div>
+
+      <div class="info-card reveal d1">
+        <div class="row">
+          <div class="ri"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5 2.9 1.3 2.9.9 3.5.8.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/></svg></div>
+          <div><div class="rl">WhatsApp</div><div class="rv">+355 00 000 0000 <small>Mënyra më e shpejtë për ofertë</small></div></div>
+        </div>
+        <div class="row">
+          <div class="ri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <div><div class="rl">Telefon</div><div class="rv">+355 00 000 0000 <small>Hën–Sht, gjatë orarit të punës</small></div></div>
+        </div>
+        <div class="row">
+          <div class="ri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11a7 7 0 0 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><div class="rl">Adresa</div><div class="rv">Rruga [Adresa], Tiranë <small>Punishtja & pikë pritjeje me takim</small></div></div>
+        </div>
+        <div class="row">
+          <div class="ri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><div class="rl">Orari</div><div class="rv">E Hënë – E Shtunë <small>08:00 – 18:00 · E Diel: mbyllur</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <a class="brand" href="#">
+        <span class="mark"><span>D<b>F</b>M</span></span>
+        <span class="brand-txt">
+          <span class="name">DFM-lindi</span>
+          <span class="tag" style="display:inline">Rrobaqepësi profesionale — uniforma për çdo profesion</span>
+        </span>
+      </a>
+      <nav class="fnav" aria-label="Navigimi i fundit">
+        <a href="#sherbimet">Shërbimet</a>
+        <a href="#modelet">Modelet</a>
+        <a href="#kontakti">Kontakti</a>
+        <a href="https://wa.me/355000000000" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+    <div class="fbar">
+      <span>© <span id="year"></span> DFM-lindi. Të gjitha të drejtat e rezervuara.</span>
+      <span>Uniforma pune · mjekësore · shkollore · të personalizuara</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Year ---------- */
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  /* ---------- Garment SVGs (flat illustrations) ---------- */
+  var WA = "https://wa.me/355000000000?text=";
+
+  function overalls(bg, cloth, dark){
+    return '<svg viewBox="0 0 200 250" role="img" aria-label="Ilustrim kominoshe pune">'
+      +'<rect width="200" height="250" fill="'+bg+'"/>'
+      +'<g>'
+      +'<path d="M70 58h60l10 26-10 6v96a10 10 0 0 1-10 10H80a10 10 0 0 1-10-10V90l-10-6z" fill="'+cloth+'"/>'
+      +'<path d="M70 58l-24 14 10 34 14-10z" fill="'+dark+'"/>'
+      +'<path d="M130 58l24 14-10 34-14-10z" fill="'+dark+'"/>'
+      +'<rect x="86" y="108" width="28" height="24" rx="3" fill="'+dark+'"/>'
+      +'<path d="M100 150v50" stroke="'+dark+'" stroke-width="4"/>'
+      +'<rect x="82" y="40" width="12" height="26" rx="6" fill="#1f2a3a"/>'
+      +'<rect x="106" y="40" width="12" height="26" rx="6" fill="#1f2a3a"/>'
+      +'<path d="M74 168h16M110 168h16" stroke="#cfd6df" stroke-width="6" opacity=".8"/>'
+      +'</g></svg>';
+  }
+  function jacket(bg, cloth, band){
+    return '<svg viewBox="0 0 200 250" role="img" aria-label="Ilustrim xhaketë pune">'
+      +'<rect width="200" height="250" fill="'+bg+'"/>'
+      +'<g>'
+      +'<path d="M72 56l28 10 28-10 26 18-14 24-10-6v98a6 6 0 0 1-6 6H82a6 6 0 0 1-6-6V92l-10 6-14-24z" fill="'+cloth+'"/>'
+      +'<path d="M100 66v130" stroke="rgba(0,0,0,.18)" stroke-width="3"/>'
+      +'<path d="M74 132h52M74 150h52" stroke="'+band+'" stroke-width="10"/>'
+      +'<path d="M84 56l16 16 16-16-16-4z" fill="#152238"/>'
+      +'</g></svg>';
+  }
+  function scrubs(bg, cloth, dark){
+    return '<svg viewBox="0 0 200 250" role="img" aria-label="Ilustrim uniformë mjekësore">'
+      +'<rect width="200" height="250" fill="'+bg+'"/>'
+      +'<g>'
+      +'<path d="M74 56l26 10 26-10 22 14-14 24-10-6v96a6 6 0 0 1-6 6H84a6 6 0 0 1-6-6V88l-10 6-14-24z" fill="'+cloth+'"/>'
+      +'<path d="M86 56l14 24 14-24-14-6z" fill="'+dark+'"/>'
+      +'<path d="M100 80v112" stroke="'+dark+'" stroke-width="3" opacity=".5"/>'
+      +'<rect x="112" y="128" width="20" height="24" rx="3" fill="'+dark+'"/>'
+      +'<path d="M118 116l4 8 4-8z" fill="#fff" opacity=".6"/>'
+      +'</g></svg>';
+  }
+  function shirt(bg, cloth, tie){
+    return '<svg viewBox="0 0 200 250" role="img" aria-label="Ilustrim bluzë shkollore">'
+      +'<rect width="200" height="250" fill="'+bg+'"/>'
+      +'<g>'
+      +'<path d="M74 56l26 10 26-10 24 16-15 22-9-6v94a6 6 0 0 1-6 6H84a6 6 0 0 1-6-6V88l-9 6-15-22z" fill="'+cloth+'" stroke="#d3dbe6" stroke-width="2"/>'
+      +'<path d="M86 56l14 26 14-26-14-4z" fill="#fff" stroke="#d3dbe6" stroke-width="2"/>'
+      +'<path d="M100 82l-6 14h12z" fill="'+tie+'"/>'
+      +'<path d="M100 96l-4 40h8z" fill="'+tie+'"/>'
+      +'<path d="M100 96v96" stroke="#e6ebf2" stroke-width="2"/>'
+      +'</g></svg>';
+  }
+  function polo(bg, cloth, logo){
+    return '<svg viewBox="0 0 200 250" role="img" aria-label="Ilustrim polo me logo">'
+      +'<rect width="200" height="250" fill="'+bg+'"/>'
+      +'<g>'
+      +'<path d="M74 56l26 10 26-10 24 16-14 22-10-6v94a6 6 0 0 1-6 6H84a6 6 0 0 1-6-6V88l-10 6-14-22z" fill="'+cloth+'"/>'
+      +'<path d="M88 58l12 20 12-20-12-4z" fill="rgba(255,255,255,.85)"/>'
+      +'<path d="M100 78v10" stroke="rgba(0,0,0,.25)" stroke-width="3"/>'
+      +'<circle cx="122" cy="104" r="9" fill="none" stroke="'+logo+'" stroke-width="3"/>'
+      +'<path d="M118 104l3 3 5-6" stroke="'+logo+'" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+      +'</g></svg>';
+  }
+  function apron(bg, cloth, strap){
+    return '<svg viewBox="0 0 200 250" role="img" aria-label="Ilustrim përparëse pune">'
+      +'<rect width="200" height="250" fill="'+bg+'"/>'
+      +'<g>'
+      +'<path d="M82 60h36l-4 10 12 8v112a6 6 0 0 1-6 6H80a6 6 0 0 1-6-6V78l12-8z" fill="'+cloth+'"/>'
+      +'<path d="M86 60l-30 8M114 60l30 8" stroke="'+strap+'" stroke-width="5" stroke-linecap="round"/>'
+      +'<rect x="84" y="120" width="32" height="26" rx="3" fill="'+strap+'" opacity=".85"/>'
+      +'<path d="M100 120v26" stroke="'+cloth+'" stroke-width="3"/>'
+      +'</g></svg>';
+  }
+  function trousers(bg, cloth, dark){
+    return '<svg viewBox="0 0 200 250" role="img" aria-label="Ilustrim pantallona pune">'
+      +'<rect width="200" height="250" fill="'+bg+'"/>'
+      +'<g>'
+      +'<path d="M76 60h48v18l-6 122h-16l-4-92h-0l-4 92H74L70 78z" fill="'+cloth+'" transform="translate(6,0)"/>'
+      +'<rect x="82" y="58" width="42" height="16" rx="3" fill="'+dark+'"/>'
+      +'<path d="M86 96h12M120 96h-8" stroke="'+dark+'" stroke-width="4" opacity=".6"/>'
+      +'<rect x="90" y="66" width="8" height="4" rx="2" fill="'+dark+'"/>'
+      +'</g></svg>';
+  }
+  function vest(bg, cloth, band){
+    return '<svg viewBox="0 0 200 250" role="img" aria-label="Ilustrim jelek sigurie">'
+      +'<rect width="200" height="250" fill="'+bg+'"/>'
+      +'<g>'
+      +'<path d="M78 58h44l14 12-6 16-6-4v92a6 6 0 0 1-6 6H84a6 6 0 0 1-6-6V82l-6 4-6-16z" fill="'+cloth+'"/>'
+      +'<path d="M100 62v112" stroke="rgba(0,0,0,.2)" stroke-width="4"/>'
+      +'<path d="M80 120h16M104 120h16M80 146h16M104 146h16" stroke="'+band+'" stroke-width="8"/>'
+      +'<path d="M84 90h12M104 90h12" stroke="'+band+'" stroke-width="6"/>'
+      +'</g></svg>';
+  }
+
+  /* ---------- Model data ---------- */
+  var models = [
+    { name:"Kominoshe Pune 'Ndërtimi Pro'", cat:"ndertim", catLabel:"Ndërtim", svg: overalls('#eaf0f7','#f26a1b','#d4560c') },
+    { name:"Xhaketë Pune me Rripa Reflektues", cat:"ndertim", catLabel:"Ndërtim", svg: jacket('#eef1f6','#233a5c','#f4c430') },
+    { name:"Jelek Sigurie 'Hi-Vis'", cat:"ndertim", catLabel:"Ndërtim", svg: vest('#eef1f6','#f4c430','#5b6b82') },
+    { name:"Pantallona Pune të Forcuara", cat:"ndertim", catLabel:"Ndërtim", svg: trousers('#eef1f6','#2f3d4f','#1b2532') },
+
+    { name:"Uniformë Mjekësore Set (Scrubs)", cat:"mjekesore", catLabel:"Mjekësore", svg: scrubs('#e9f3f1','#1f9d8f','#0e7d72') },
+    { name:"Bluzë Infermiere 'Klinika'", cat:"mjekesore", catLabel:"Mjekësore", svg: scrubs('#eaf1f7','#3b7dd8','#2a5ea8') },
+    { name:"Përparëse Laboratori e Bardhë", cat:"mjekesore", catLabel:"Mjekësore", svg: apron('#eef2f6','#ffffff','#5b6b82') },
+
+    { name:"Bluza Shkollore Klasike", cat:"shkollore", catLabel:"Shkollore", svg: shirt('#eef2f7','#ffffff','#0f2340') },
+    { name:"Këmishë Shkollore me Stemë", cat:"shkollore", catLabel:"Shkollore", svg: shirt('#eef2f7','#dbe6f5','#b23a2e') },
+    { name:"Xhup Shkollor Uniformë", cat:"shkollore", catLabel:"Shkollore", svg: jacket('#eef2f7','#243b63','#c0ccdd') },
+
+    { name:"Polo me Logo të Qëndisur", cat:"personalizuara", catLabel:"Të personalizuara", svg: polo('#eef2f6','#0f2340','#f26a1b') },
+    { name:"Përparëse Pune me Brandim", cat:"personalizuara", catLabel:"Të personalizuara", svg: apron('#f3ede7','#7a4a2b','#f26a1b') }
+  ];
+
+  /* ---------- Render gallery ---------- */
+  var gallery = document.getElementById('gallery');
+  var frag = document.createDocumentFragment();
+
+  models.forEach(function(m){
+    var msg = "Përshëndetje DFM-lindi, jam i interesuar për modelin: " + m.name + ". A mund të më dërgoni një ofertë?";
+    var href = WA + encodeURIComponent(msg);
+
+    var card = document.createElement('article');
+    card.className = 'model reveal';
+    card.setAttribute('data-cat', m.cat);
+    card.innerHTML =
+      '<div class="thumb"><span class="cat">'+m.catLabel+'</span>'+m.svg+'</div>'
+      +'<div class="body">'
+        +'<h3>'+m.name+'</h3>'
+        +'<a class="btn btn-light btn-sm btn-block" href="'+href+'" target="_blank" rel="noopener">'
+          +'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.4-.4.6-.7.9-1 .1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg>'
+          +'Pyet për këtë model'
+        +'</a>'
+      +'</div>';
+    frag.appendChild(card);
+  });
+  gallery.appendChild(frag);
+
+  /* ---------- Filtering ---------- */
+  var filters = document.querySelectorAll('.filter');
+  var cards = gallery.querySelectorAll('.model');
+  var empty = document.getElementById('empty');
+
+  filters.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filters.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      var visible = 0;
+      cards.forEach(function(c){
+        var show = (f === 'all' || c.getAttribute('data-cat') === f);
+        c.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      empty.style.display = visible === 0 ? 'block' : 'none';
+    });
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealEls = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)){
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold:.12, rootMargin:'0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
